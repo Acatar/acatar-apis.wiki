@@ -33,3 +33,5 @@ If the request was successful, the payload will contain the data requested. If t
     }
 }
 ```
+
+> To see a list of all status codes that could be returned by our servers, check out [HTTP Status Codes](https://github.com/Acatar/acatar-apis/wiki/HTTP-Status-Codes)
