@@ -1,6 +1,6 @@
 ## Getting Started
-* [Api Endpoints](https://github.com/Acatar/acatar-apis/wiki/Api-Endpoints)
-* [Api Versions](https://github.com/Acatar/acatar-apis/wiki/Api-Versions)
+* [API Endpoints](https://github.com/Acatar/acatar-apis/wiki/Api-Endpoints)
+* [API Versions](https://github.com/Acatar/acatar-apis/wiki/Api-Versions)
 * [Authentication](https://github.com/Acatar/acatar-apis/wiki/Authentication)
 * [Making Authenticated API Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls)
 * [Using Refresh Tokens](https://github.com/Acatar/acatar-apis/wiki/Using-Refresh-Tokens)
