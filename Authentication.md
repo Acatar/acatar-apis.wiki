@@ -57,3 +57,24 @@ $.ajax({
 
 
 > Remember to replace `YOUR_USERNAME` & `YOUR_PASSWORD` with your service username and password.
+
+###Example Response (Success)
+```
+{
+    "status": 200,
+    "payload": {
+        "jwtAuthToken": "afdahdafkjhsdfgag1434nasdfq93n1krr...",
+        "dateJwtAuthTokenExpires": "2015-10-13T17:45:55.220Z",
+        "refreshToken": "ljasdkjeljlkqw12lslakdl212lk3lk12n...",
+        "dateRefreshTokenExpires": "2015-10-14T17:45:55.220Z"
+    }
+}
+```
+
+###Example Response (Not Authorized)
+```
+{
+    "status": 401,
+    "message": "auth_login_incorrectUsernameOrPassword"
+}
+```
