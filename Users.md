@@ -40,7 +40,7 @@ meta.tags | array | tags/labels/keywords that can be used for searching and filt
 }
 ```
 
-###List Users `GET`
+##List Users `GET`
 This endpoint returns all users for your institution
 
 ```
@@ -136,7 +136,7 @@ $.ajax({
 }
 ```
 
-###Get Users `GET`
+##Get Users `GET`
 This endpoint retrieves a single User
 
 ```
