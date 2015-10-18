@@ -78,7 +78,8 @@ $.ajax({
 }
 ```
 
-> Note: If you try to add the user to a group that the user already belongs to, you will get the following response:
+> Note: If you try to add the user to a group that the user already belongs to, you will get the following response where the `modifiedCount` is 0:
+
 ```
 {
     "status": 200,
