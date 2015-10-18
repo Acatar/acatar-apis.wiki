@@ -2,7 +2,7 @@
 
 Use service-to-service authentication if you are developing a service that is from the perspective of an organization, rather than a single user. For instance, if you are writing a service to enroll students in courses, service-to-service is the way to go.
 
-To access any Acatar APIs, you need a access token (`jwtAuthToken`). See examples below to retrieve this access token using your service username and password.
+To access any Acatar APIs, you need an access token (`jwtAuthToken`). See examples below to retrieve this access token using your service username and password.
 
 ### Example Authentication Endpoint
 
