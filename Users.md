@@ -48,11 +48,11 @@ This endpoint returns all users for your institution
 GET https://api.acatar.com/users/
 ```
 
-Example Request
+####Example Request
 ```
 curl "https://api.acatar.com/users/" /
     -X GET /
-    -H "Accept: application/vnd.acatar.20150825+json" 
+    -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
@@ -89,7 +89,7 @@ $.ajax({
 });
 ```
 
-###Example Response `200`
+####Example Response `200`
 ```
 {
     "status": 200,
@@ -133,5 +133,88 @@ $.ajax({
             }
         }
     ]
+}
+```
+
+###Get Users `GET`
+This endpoint retrieves a single User
+
+```
+# route
+GET https://api.acatar.com/users/:uid
+
+# example
+GET https://api.acatar.com/users/55ef3156703cc842c8b476b4
+```
+
+#####Parameters
+Name  | Type  | Description
+---- | ---- | -------
+uid  | string  | The uid of the user you wish to retrieve
+
+####Example Request
+```
+curl "https://api.acatar.com/users/55ef3156703cc842c8b476b4" /
+    -X GET /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/users/55ef3156703cc842c8b476b4', {
+    method: 'GET',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'GET',
+    url: 'https://api.acatar.com/users/55ef3156703cc842c8b476b4',
+    dataType: 'json',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response `200`
+```
+{
+    "status": 200,
+    "payload": {
+        "_id":"55ef3156703cc842c8b476b4",
+        "email":"jane.doe@institution.com",
+        "firstName":"Jane",
+        "lastName":"Doe",
+        "tenantUid":"55ef3156703cc842c8b476b3",
+        "aboutMe":"Student1 at some institution",
+        "links": [
+            {"title": "Facebook", "link": "www.facebook.com/janedoe"},
+        ],
+        "headline":"Engineering student at institution",
+        "location":"Pittsburgh, PA",
+        "avatarColor":"blue",
+        "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
+        "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"],
+        "meta": {
+            "tags": ["tenant1"]
+        }
+    }
 }
 ```
