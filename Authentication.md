@@ -81,7 +81,7 @@ $.ajax({
 }
 ```
 
-A call to the login api will return a `jwtAuthToken` and a `refreshToken` in the payload. The times at which the jwtAuthToken and refreshToken expires is also returned in the payload (`dateJwtAuthTokenExpires`, `dateRefreshTokenExpires`). 
+A call to the login api will return a `jwtAuthToken` and a `refreshToken` in the payload. The time at which the jwtAuthToken and refreshToken expires is also returned in the payload (`dateJwtAuthTokenExpires`, `dateRefreshTokenExpires`). 
 
 You need to use the `jwtAuthToken` for every api call that you make to any Acatar Api. Check out [Making Authenticated Api Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls) for examples.
 
