@@ -5,7 +5,7 @@ The process of [creating a user](https://github.com/Acatar/acatar-apis/wiki/User
 
 Adding a Local Membership to a user leads to the user being added to the learning environment. It sets up the user to be able to login with an email id and a password. 
 
-> IMPORTANT: Once a local membership is added for a user, it causes an email to be sent out to the user with instructions on how to set their password and how to log in to the learning environment. Only call this api after you have added the user to at least one course based group so that they see at least one course after they login.
+> IMPORTANT: Once a local membership is added for a user, it causes an email to be sent out to the user with instructions on how to set their password and how to log in to the learning environment. Only call this api after you have added the user to at least one course based group so that they see at least one course after they login. Check out the [User-Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups) endpoints for information on how to add users to groups
 
 ## Add Local Membership `POST`
 
