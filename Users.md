@@ -319,7 +319,7 @@ $.ajax({
 ```
 
 ##Create User `POST`
-This endpoint creates a User. Note: Only the `email`, `firstName` and `lastName` fields are required. `tenantUid` will be auto-poulated. Adding a local membership to a user is a [separate api call].
+This endpoint creates a User. Note: Only the `email`, `firstName` and `lastName` fields are required. `tenantUid` will be auto-poulated. Adding a local membership to a user is a [separate api call](https://github.com/Acatar/acatar-apis/wiki/User-Membership).
 
 ```
 # route / example
