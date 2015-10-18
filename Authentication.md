@@ -2,6 +2,8 @@
 
 Use service-to-service authentication if you are developing a service that is from the perspective of an organization, rather than a single user. For instance, if you are writing a service to enroll students in courses, service-to-service is the way to go.
 
+To access any Acatar APIs, you need a access token (`jwtAuthToken`). See examples below to retrieve this access token using your service username and password.
+
 ### Example Authentication Endpoint
 
 ```
@@ -79,4 +81,4 @@ $.ajax({
 }
 ```
 
-> You need to use the `jwtAuthToken` for every api call that you make to any Acatar Api. Check out [Making Authenticated Api Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls)
+A call to the login api will return a `jwtAuthToken` and a `refreshToken` in the payload. You need to use the `jwtAuthToken` for every api call that you make to any Acatar Api. Check out [Making Authenticated Api Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls)
