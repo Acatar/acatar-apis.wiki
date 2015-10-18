@@ -17,7 +17,7 @@ groups | array | List of unique identifiers of the groups the user belongs to
 meta | object | Metadata
 meta.tags | array | tags/labels/keywords that can be used for searching and filtering
 
-###Example User
+####Example User
 ```
 {
     "_id":"55ef3156703cc842c8b476b4",
