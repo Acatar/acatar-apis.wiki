@@ -309,3 +309,67 @@ $.ajax({
     "payload": null
 }
 ```
+
+##Create User `POST`
+This endpoint creates a User. Note: Only the `email`, `firstName` and `lastName` fields are required. `tenantUid` will be auto-poulated. Adding a local membership to a user is a [separate api call].
+
+```
+# route / example
+POST https://api.acatar.com/users/
+```
+
+```
+curl "https://api.acatar.com/users/" /
+    -X POST /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
+    -H "Content-Type: application/json" /
+    -d '{"email":"jane.doe@institution.com","firstName":"Jane","lastName":"Doe"}'
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/users/', {
+    method: 'POST',
+    body: '{"email":"jane.doe@institution.com","firstName":"Jane","lastName":"Doe"}',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+        'Content-Type': 'application/json'
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'POST',
+    url: 'https://api.acatar.com/users/',
+    data: '{"email":"jane.doe@institution.com","firstName":"Jane","lastName":"Doe"}',
+    dataType: 'json',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+        "Content-Type": "application/json"
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response `201`
+```
+{
+    "status": 201,
+    "payload": {
+        "insertedUid":"561d4ca149ecd093355a1b9a",
+    }
+}
+```
