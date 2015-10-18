@@ -136,7 +136,7 @@ $.ajax({
 }
 ```
 
-##Get Users `GET`
+##Get User `GET`
 This endpoint retrieves a single User
 
 ```
@@ -216,5 +216,96 @@ $.ajax({
             "tags": ["tenant1"]
         }
     }
+}
+```
+
+## Find User By Email `GET`
+This endpoint will try to find a user by email. If the user exists, the payload will contain the user object. If the user does not exist, the payload will be `null`
+
+```
+# route
+GET https://api.acatar.com/users/by/email/:email
+
+# example
+GET https://api.acatar.com/users/by/email/jane.doe@institution.com
+```
+
+#####Parameters
+Name  | Type  | Description
+---- | ---- | -------
+email  | string  | The email id of the user you are trying to find
+
+####Example Request
+```
+curl "https://api.acatar.com/users/users/by/email/jane.doe@institution.com" /
+    -X GET /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/users/by/email/jane.doe@institution.com', {
+    method: 'GET',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'GET',
+    url: 'https://api.acatar.com/users/by/email/jane.doe@institution.com',
+    dataType: 'json',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response `200` (User Found)
+```
+{
+    "status": 200,
+    "payload": {
+        "_id":"55ef3156703cc842c8b476b4",
+        "email":"jane.doe@institution.com",
+        "firstName":"Jane",
+        "lastName":"Doe",
+        "tenantUid":"55ef3156703cc842c8b476b3",
+        "aboutMe":"Student1 at some institution",
+        "links": [
+            {"title": "Facebook", "link": "www.facebook.com/janedoe"},
+        ],
+        "headline":"Engineering student at institution",
+        "location":"Pittsburgh, PA",
+        "avatarColor":"blue",
+        "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
+        "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"],
+        "meta": {
+            "tags": ["tenant1"]
+        }
+    }
+}
+```
+
+####Example Response `200` (User Not Found)
+```
+{
+    "status": 200,
+    "payload": null
 }
 ```
