@@ -373,3 +373,80 @@ $.ajax({
     }
 }
 ```
+
+##Edit User `PATCH`
+
+This endpoint lets you update certain fields on the user object. Note: For now, only the `firstName` and `lastName` fields can be modified through this api.
+
+```
+# route
+PATCH https://api.acatar.com/users/:uid
+
+# example
+PATCH https://api.acatar.com/users/561d4ca149ecd093355a1b9a
+```
+
+#####Parameters
+Name  | Type  | Description
+---- | ---- | -------
+uid  | string  | The uid of the user you wish to edit
+
+####Example Request
+```
+curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a" /
+    -X PATCH /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
+    -H "Content-Type: application/json" /
+    -d '{"firstName":"Jane", "lastName":"Doe"}'
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a', {
+    method: 'PATCH',
+    body: '{"firstName":"Jane", "lastName":"Doe"}',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+        'Content-Type': 'application/json'
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'PATCH',
+    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a',
+    data: '{"firstName":"Jane", "lastName":"Doe"}',
+    dataType: 'json',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+        "Content-Type": "application/json"
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response `200`
+```
+{
+    "status": 200,
+    "payload": {
+        "matchedCount":1,
+        "modifiedCount":1
+    }
+}
+```
+
+> Note: `matchedCount` refers to the number of records found and `modifiedCount` refers to the number of records updated
