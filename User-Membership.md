@@ -1,4 +1,6 @@
-The following endpoints correspond to a users `Memberships`.
+The following endpoints correspond to a users `Memberships`:
+
+* [Add Local Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership#add-local-membership-post)
 
 ###Local Membership
 The process of [creating a user](https://github.com/Acatar/acatar-apis/wiki/Users#create-user-post) only creates a user object. It does not provide a way for the user to login.
