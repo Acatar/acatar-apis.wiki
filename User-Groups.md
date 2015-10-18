@@ -24,6 +24,8 @@ Name  | Type  | Description
 uid  | string  | The uid of the user you wish to add the group to
 groupUid  | string  | The uid of the group you wish to add the user to
 
+
+####Example Request
 ```
 curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/add/group/561d6d23b8e42d498532801b" /
     -X PATCH /
@@ -63,6 +65,28 @@ $.ajax({
 }).done(function (data, status, jqXhr) {
     console.log(data);
 });
+```
+
+####Example Response `200`
+```
+{
+    "status": 200,
+    "payload": {
+        "matchedCount":1,
+        "modifiedCount":1
+    }
+}
+```
+
+> Note: If you try to add the user to a group that the user already belongs to, you will get the following response:
+```
+{
+    "status": 200,
+    "payload": {
+        "matchedCount":1,
+        "modifiedCount":0
+    }
+}
 ```
 
 ##Remove User From Group `PATCH`
