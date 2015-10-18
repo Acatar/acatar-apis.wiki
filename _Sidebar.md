@@ -1,3 +1,4 @@
 ## Getting Started
-* [Base Api Endpoint](https://github.com/Acatar/ale/wiki/Getting-Started)
-* [Api Versions](https://github.com/Acatar/ale/wiki/MongoDb-Setup)
+* [Api Endpoints](https://github.com/Acatar/acatar-apis/wiki/Api-Endpoints)
+* [Api Versions](https://github.com/Acatar/ale/wiki/Api-Versions)
+* [Authentication](https://github.com/Acatar/ale/wiki/Api-Versions)
