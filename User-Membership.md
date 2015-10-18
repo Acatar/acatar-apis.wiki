@@ -1,1 +1,85 @@
-User-Membership
+The following endpoints correspond to a users `Memberships`.
+
+###Local Membership
+The process of [creating a user](https://github.com/Acatar/acatar-apis/wiki/Users#create-user-post) only creates a user object. It does not provide a way for the user to login.
+
+Adding a Local membership to a user leads to the user being added to the learning environment. It sets up the user to be able to login with an email id and a password. 
+
+> IMPORTANT: Once a local membership is added for a user, it causes an email to be sent out to the user with instructions on how to set their password and how to log in to the learning environment. Only call this api after you have added the user to at least one course based group so that they see at least one course after they login.
+
+## Add Membership `POST`
+
+```
+# route
+POST https://api.acatar.com/users/:uid/memberships/local
+
+# example
+POST https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local
+```
+
+Name  | Type  | Description
+---- | ---- | -------
+uid  | string  | The uid of the user you wish to add membership to
+
+####Example Request
+```
+curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local" /
+    -X POST /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local', {
+    method: 'POST',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...'
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'POST',
+    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response `200`
+```
+{
+    "status": 200,
+    "payload": {
+        "matchedCount":1,
+        "modifiedCount":1
+    }
+}
+```
+
+> Note: If you try to add membership to a user that already has a membership, you will receive the following response where the `modifiedCount` is 0:
+
+```
+{
+    "status": 200,
+    "payload": {
+        "matchedCount":1,
+        "modifiedCount":0
+    }
+}
+```
