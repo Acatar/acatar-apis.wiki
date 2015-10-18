@@ -1,4 +1,12 @@
-The `Users` endpoints are APIs related to operations on a user object. A user object has the following schema:
+The `Users` endpoints are APIs related to operations on a user object:
+
+* [List Users](https://github.com/Acatar/acatar-apis/wiki/Users#list-users-get)
+* [Get User](https://github.com/Acatar/acatar-apis/wiki/Users#get-user-get)
+* [Find User By Email](https://github.com/Acatar/acatar-apis/wiki/Users#find-user-by-email-get)
+* [Create User](https://github.com/Acatar/acatar-apis/wiki/Users#create-user-post)
+* [Edit User](https://github.com/Acatar/acatar-apis/wiki/Users#edit-user-patch)
+
+A user object has the following schema:
 
 Property | Type | Description
 -------- | ----- | -----------
