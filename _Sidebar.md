@@ -8,7 +8,7 @@
 * [HTTP Status Codes](https://github.com/Acatar/acatar-apis/wiki/HTTP-Status-Codes)
 
 ## API Endpoints
-* [Groups]()
+* [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups)
 * [Users](https://github.com/Acatar/acatar-apis/wiki/Users)
 * [User-Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups)
 * [User-Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership)
