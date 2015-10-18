@@ -7,4 +7,6 @@
 * [Using Refresh Tokens](https://github.com/Acatar/acatar-apis/wiki/Using-Refresh-Tokens)
 * [HTTP Status Codes](https://github.com/Acatar/acatar-apis/wiki/HTTP-Status-Codes)
 
-# API Endpoints
+## API Endpoints
+* [Groups]()
+* [Users]()
