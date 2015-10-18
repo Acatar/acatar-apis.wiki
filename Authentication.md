@@ -1,0 +1,58 @@
+## Service-to-Service Authentication
+
+Use service-to-service authentication if you are developing a service that is from the perspective of an organization, rather than a single user. For instance, if you are writing a service to enroll students in courses, service-to-service is the way to go.
+
+### Example Authentication Endpoint
+
+```
+POST https://auth.acatar.com/api/login
+```
+
+> Note: **This endpoint will be unique for every institution.** Please contact us to get information about the authentication endpoint for your institution.
+
+### Example Request
+
+```
+// using curl
+curl "https://auth.acatar.com/api/login" /
+    -X POST /
+    -H "Content-Type: application/json" /
+    -d '{"userName":"YOUR_USERNAME","password":"YOUR_PASSWORD"}'
+```
+
+```
+// using fetch
+fetch("https://auth.acatar.com/api/login", {
+    method: "POST",
+    body: '{"userName":"YOUR_USERNAME","password":"YOUR_PASSWORD"}',
+    headers: {
+        "Content-Type": "application/json"
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log("parsed json", json);
+}).catch(function(ex) {
+    console.log("fetch failed", ex);
+});
+```
+
+```
+//using jQuery
+$.ajax({
+    type: "POST",
+    url: "https://auth.acatar.com/api/login",
+    data: '{"userName":"YOUR_USERNAME","password":"YOUR_PASSWORD"}',
+    dataType: "json",
+    crossDomain: true,
+    headers: {
+        "Content-Type": "application/json"
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+> **DO NOT expose your userName and password to client applications. The ajax examples above are meant to get you started with exploring the api only.**
+
+> Remember to replace `YOUR_USERNAME` & `YOUR_PASSWORD` with your service username and password.
