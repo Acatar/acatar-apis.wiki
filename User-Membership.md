@@ -3,11 +3,11 @@ The following endpoints correspond to a users `Memberships`.
 ###Local Membership
 The process of [creating a user](https://github.com/Acatar/acatar-apis/wiki/Users#create-user-post) only creates a user object. It does not provide a way for the user to login.
 
-Adding a Local membership to a user leads to the user being added to the learning environment. It sets up the user to be able to login with an email id and a password. 
+Adding a Local Membership to a user leads to the user being added to the learning environment. It sets up the user to be able to login with an email id and a password. 
 
 > IMPORTANT: Once a local membership is added for a user, it causes an email to be sent out to the user with instructions on how to set their password and how to log in to the learning environment. Only call this api after you have added the user to at least one course based group so that they see at least one course after they login.
 
-## Add Membership `POST`
+## Add Local Membership `POST`
 
 ```
 # route
