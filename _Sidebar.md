@@ -10,3 +10,5 @@
 ## API Endpoints
 * [Groups]()
 * [Users](https://github.com/Acatar/acatar-apis/wiki/Users)
+* [User-Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups)
+* [User-Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership)
