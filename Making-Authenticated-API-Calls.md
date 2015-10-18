@@ -1,6 +1,10 @@
 After you have made the call to the [login api endpoint](https://github.com/Acatar/acatar-apis/wiki/Authentication#example-authentication-endpoint) and retrieved the jwtAuthToken, you need to include this token in an Authorization header for requests to any Acatar API.
 
-The Authorization header should be in the following format: `Authorization: Bearer <token>`
+The Authorization header should be in the following format: 
+
+```
+Authorization: Bearer <token>
+```
 
 ###Example Request With Authorization Header
 
