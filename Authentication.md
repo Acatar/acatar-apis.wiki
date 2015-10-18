@@ -8,7 +8,7 @@ Use service-to-service authentication if you are developing a service that is fr
 POST https://auth.acatar.com/api/login
 ```
 
-> Note: **The endpoint hostname will be unique for every institution.** Please contact us to get information about the authentication endpoint for your institution.
+>Note: **The endpoint hostname will be unique for every institution.** Please contact us to get information about the authentication endpoint for your institution.
 
 ### Example Request
 
@@ -54,5 +54,6 @@ $.ajax({
 ```
 
 > **DO NOT expose your userName and password to client applications. The ajax examples above are meant to get you started with exploring the api only.**
+
 
 > Remember to replace `YOUR_USERNAME` & `YOUR_PASSWORD` with your service username and password.
