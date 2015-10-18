@@ -8,3 +8,5 @@ ___
 ```
 https://api.acatar.com 
 ```
+
+> The majority of this document discusses Acatar's main api. Our auth api, which has a different endpoint, is also discussed in the [authentication] section.
