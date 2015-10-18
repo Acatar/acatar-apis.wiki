@@ -9,4 +9,4 @@
 
 ## API Endpoints
 * [Groups]()
-* [Users]()
+* [Users](https://github.com/Acatar/acatar-apis/wiki/Users)
