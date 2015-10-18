@@ -8,7 +8,7 @@ Use service-to-service authentication if you are developing a service that is fr
 POST https://auth.acatar.com/api/login
 ```
 
-> Note: **This endpoint will be unique for every institution.** Please contact us to get information about the authentication endpoint for your institution.
+> Note: **The endpoint hostname will be unique for every institution.** Please contact us to get information about the authentication endpoint for your institution.
 
 ### Example Request
 
