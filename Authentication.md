@@ -78,3 +78,5 @@ $.ajax({
     "message": "auth_login_incorrectUsernameOrPassword"
 }
 ```
+
+> You need to use the `jwtAuthToken` for every api call that you make to any Acatar Api. Check out [Making Authenticated Api Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls)
