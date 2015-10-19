@@ -6,6 +6,7 @@
 * [Making Authenticated API Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls)
 * [Using Refresh Tokens](https://github.com/Acatar/acatar-apis/wiki/Using-Refresh-Tokens)
 * [HTTP Status Codes](https://github.com/Acatar/acatar-apis/wiki/HTTP-Status-Codes)
+* [Recommended Student Enrollment Workflow](https://github.com/Acatar/acatar-apis/wiki/Recommended-Student-Enrollment-Workflow)
 
 ## API Endpoints
 * [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups)
