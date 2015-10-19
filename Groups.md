@@ -174,7 +174,7 @@ $.ajax({
 });
 ```
 
-####Example Response 200
+####Example Response `200`
 ```
 {
     "status": 200,
@@ -250,7 +250,7 @@ $.ajax({
 });
 ```
 
-####Example Response 201
+####Example Response `201`
 ```
 {
     "status": 201,
@@ -323,7 +323,7 @@ $.ajax({
 });
 ```
 
-####Example Response 200
+####Example Response `200`
 ```
 {
     "status": 200,
