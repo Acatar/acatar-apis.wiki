@@ -193,20 +193,27 @@ $.ajax({
 ```
 
 ##Create Group `POST`
-This endpoint creates a Group. The body of your request should include a Group. Note: courseUid and meta fields are optional. tenantUid will be auto-poulated. users array will be populated when a user is added to the group through the Users api.
+This endpoint creates a Group. The body of your request should include a [Group](https://github.com/Acatar/acatar-apis/wiki/Groups#example-group). Note: `courseUid` and `meta` fields are optional. `tenantUid` will be auto-poulated. `users` array will be populated when a user is added to the group through the [User-Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups) api.
 
+```
 # route
 POST https://api.acatar.com/groups/
 
 # example
 POST https://api.acatar.com/groups/
-Example Request
+```
+
+####Example Request
+```
 curl "https://api.acatar.com/groups/" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
     -H "Content-Type: application/json" /
     -d '{"name":"Student","description":"Student group for course1"}'
+```
+
+```
 // using fetch
 fetch('https://api.acatar.com/groups/', {
     method: 'POST',
@@ -223,6 +230,9 @@ fetch('https://api.acatar.com/groups/', {
 }).catch(function(ex) {
     console.log('fetch failed', ex);
 });
+```
+
+```
 // using jQuery
 $.ajax({
     type: 'POST',
@@ -238,10 +248,14 @@ $.ajax({
 }).done(function (data, status, jqXhr) {
     console.log(data);
 });
-Example Response 201
+```
+
+####Example Response 201
+```
 {
     "status": 201,
     "payload": {
         "insertedUid":"561d4ca149ecd093355a1b9a",
     }
 }
+```
