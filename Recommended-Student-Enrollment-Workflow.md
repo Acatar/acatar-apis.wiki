@@ -1,4 +1,4 @@
-If you are looking to create a new user, add membership and enroll the student in a course in succession, please use the following instructions as a guideline:
+If you are looking to create a new user in the application and enroll the student in a course in succession, please use the following instructions as a guideline:
 
 1. Call the [login api](https://github.com/Acatar/acatar-apis/wiki/Authentication#example-authentication-endpoint) and retrieve a `jwtAuthToken`.
 
