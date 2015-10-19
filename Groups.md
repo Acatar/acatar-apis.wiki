@@ -259,3 +259,77 @@ $.ajax({
     }
 }
 ```
+
+####Edit Group `PATCH`
+This endpoint updates fields on an existing Group. Note: Only the `name`, `description` and `courseUid` fields can be modified through this api.
+
+```
+# route
+PATCH https://api.acatar.com/groups/:uid
+
+# example
+PATCH https://api.acatar.com/groups/561d4ca149ecd093355a1b9a
+```
+
+#####Parameters
+Name  | Type  | Description
+---- | ---- | -------
+uid  | string  | The uid of the group you wish to edit
+
+####Example Request
+```
+curl "https://api.acatar.com/groups/561d4ca149ecd093355a1b9a" /
+    -X PATCH /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
+    -H "Content-Type: application/json" /
+    -d '{"name":"Students", "description":"Students group for course2"}'
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/groups/561d4ca149ecd093355a1b9a', {
+    method: 'PATCH',
+    body: '{"name":"Students", "description":"Students group for course2"}',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+        'Content-Type': 'application/json'
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'PATCH',
+    url: 'https://api.acatar.com/groups/561d4ca149ecd093355a1b9a',
+    data: '{"name":"Students", "description":"Students group for course2"}',
+    dataType: 'json',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+        "Content-Type": "application/json"
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response 200
+```
+{
+    "status": 200,
+    "payload": {
+        "matchedCount":1,
+        "modifiedCount":1
+    }
+}
+```
