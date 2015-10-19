@@ -34,6 +34,8 @@ meta.tags  | array  | tags/labels/keywords that can be used for searching and fi
 }
 ```
 
+> Note: When a course is created, a set of course based groups are automatically created (e.g. STUDENT, FACULTY, etc..)
+
 ##List Group `GET`
 This endpoint retrieves all Groups.
 
