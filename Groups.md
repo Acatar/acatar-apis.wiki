@@ -19,7 +19,7 @@ users  | array  | List of unique identifiers of the users that are part of this 
 meta  | object  | Metadata
 meta.tags  | array  | tags/labels/keywords that can be used for searching and filtering
 
-Example Group
+####Example Group
 ```
 {
     "_id":"25ef3156703cc842c8b476b1",
