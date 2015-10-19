@@ -2,8 +2,8 @@ The `Groups` endpoints are APIs related to groups in the application:
 
 * [List Groups](https://github.com/Acatar/acatar-apis/wiki/Groups#list-group-get)
 * [Get Group](https://github.com/Acatar/acatar-apis/wiki/Groups#get-group-get)
-* [Create Group]()
-* [Edit Group]()
+* [Create Group](https://github.com/Acatar/acatar-apis/wiki/Groups#create-group-post)
+* [Edit Group](https://github.com/Acatar/acatar-apis/wiki/Groups#edit-group-patch)
 
 
 Group Schema:
