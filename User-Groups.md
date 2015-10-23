@@ -1,5 +1,6 @@
 The following set of endpoints correspond to adding/removing users to/from groups:
 
+* [Get User Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups#get-user-groups-get)
 * [Add User To Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#add-user-to-groups-post)
 * [Remove User From Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#remove-user-from-group-delete)
 
