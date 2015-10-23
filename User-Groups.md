@@ -59,7 +59,7 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.acatar.com/users/',
+    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
     data: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     dataType: 'json',
     crossDomain: true,
@@ -148,7 +148,7 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 // using jQuery
 $.ajax({
     type: 'DELETE',
-    url: 'https://api.acatar.com/users/',
+    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
     data: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     dataType: 'json',
     crossDomain: true,
