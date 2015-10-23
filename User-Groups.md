@@ -1,15 +1,16 @@
 The following set of endpoints correspond to adding/removing users to/from groups:
 
-* [Add User To Group](https://github.com/Acatar/acatar-apis/wiki/User-Groups#add-user-to-group-patch)
-* [Remove User From Group](https://github.com/Acatar/acatar-apis/wiki/User-Groups#remove-user-from-group-patch)
+* [Add User To Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#add-user-to-group-patch)
+* [Remove User From Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#remove-user-from-group-patch)
 
 [Creating a User](https://github.com/Acatar/acatar-apis/wiki/Users#create-user-post) and [Adding Local Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership#add-local-membership-post) is not sufficient to enroll a student in a course. A user also needs to be added to a specific course based student group for the user to have access to that course. You can use the following APIs to add or remove users to or from any group.
 
 > If you're not sure what group to add a user to, check out the [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups) endpoint to retrieve a list of groups.
 
-##Add User To Group `POST`
+##Add User To Group(s) `POST`
 This endpoint adds the user to group(s). I.e. It will add the group(s) into the users group array.
-Note: The endpoint accepts an array of groups to add. If you want to add only one group, ensure that the array contains just one group.
+
+>Note: The endpoint accepts an array of groups to add. If you want to add only one group, ensure that the array contains just one group.
 
 ```
 # route
@@ -83,7 +84,7 @@ $.ajax({
 }
 ```
 
-> Note: If you try to add the user to a group that the user already belongs to, you will get the following response where the `modifiedCount` is 0:
+> Note: If you try to add the user to group(s) that the user already belongs to, you will get the following response where the `modifiedCount` is 0:
 
 ```
 {
@@ -95,39 +96,44 @@ $.ajax({
 }
 ```
 
-##Remove User From Group `PATCH`
-This endpoint removes the user from a group. I.e. It will remove the group from the users group array.
+##Remove User From Group `DELETE`
+This endpoint adds the user to group(s). I.e. It will add the group(s) into the users group array.
+
+>Note: The endpoint accepts an array of group(s) to remove. If you want to remove the user from only one group, ensure that the array contains just one group.
 
 ```
 # route
-PATCH https://api.acatar.com/users/:uid/remove/group/:groupUid
+DELETE https://api.acatar.com/users/:uid/groups/
 
 # example
-PATCH https://api.acatar.com/users/561d4ca149ecd093355a1b9a/remove/group/561d6d23b8e42d498532801b
+DELETE https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups
 ```
 
 #####Parameters
 Name  | Type  | Description
 ---- | ---- | -------
 uid  | string  | The uid of the user
-groupUid  | string  | The uid of the group you wish to remove the user from
 
 
 ####Example Request
 ```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/remove/group/561d6d23b8e42d498532801b" /
-    -X PATCH /
+curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+    -X DELETE /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
+    -H "Content-Type: application/json" /
+    -d '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}'
 ```
 
 ```
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/remove/group/561d6d23b8e42d498532801b', {
-    method: 'PATCH',
+fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+    method: 'DELETE',
+    body: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
-        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...'
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+        'Content-Type': 'application/json'
     }
 }).then(function(response) {
     return response.json();
@@ -141,14 +147,15 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/remove/group/561d6d
 ```
 // using jQuery
 $.ajax({
-    type: 'PATCH',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/remove/group/561d6d23b8e42d498532801b',
-    data: '{"groupUid":"361d4ca149ecd493355a1b9a"}',
+    type: 'DELETE',
+    url: 'https://api.acatar.com/users/',
+    data: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     dataType: 'json',
     crossDomain: true,
     headers: {
         "Accept": "application/vnd.acatar.20150825+json",
-        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+        "Content-Type": "application/json"
     }
 }).done(function (data, status, jqXhr) {
     console.log(data);
@@ -160,19 +167,19 @@ $.ajax({
 {
     "status": 200,
     "payload": {
-        "matchedCount":1,
-        "modifiedCount":1
+        "matchedCount":2,
+        "modifiedCount":2
     }
 }
 ```
 
-> Note: If you try to remove the user from a group that the user does not belong to, you will get the following response where the `modifiedCount` is 0:
+> Note: If you try to remove a user from group(s) that the user does not belong to, you will get the following response where the `modifiedCount` is 0:
 
 ```
 {
     "status": 200,
     "payload": {
-        "matchedCount":1,
+        "matchedCount":2,
         "modifiedCount":0
     }
 }
