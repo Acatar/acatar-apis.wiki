@@ -7,6 +7,73 @@ The following set of endpoints correspond to adding/removing users to/from group
 
 > If you're not sure what group to add a user to, check out the [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups) endpoint to retrieve a list of groups.
 
+##Get User Groups `GET`
+This endpoint retrieves a list of groups for a user
+
+```
+# route
+GET https://api.acatar.com/users/:uid/groups/
+
+# example
+GET https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups
+```
+
+#####Parameters
+Name  | Type  | Description
+---- | ---- | -------
+uid  | string  | The uid of the user you wish to retrieve
+
+####Example Request
+```
+curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+    -X GET /
+    -H "Accept: application/vnd.acatar.20150825+json" /
+    -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
+```
+
+```
+// using fetch
+fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+    method: 'GET',
+    headers: {
+        'Accept': 'application/vnd.acatar.20150825+json',
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+    }
+}).then(function(response) {
+    return response.json();
+}).then(function(json) {
+    console.log('parsed json', json);
+}).catch(function(ex) {
+    console.log('fetch failed', ex);
+});
+```
+
+```
+// using jQuery
+$.ajax({
+    type: 'GET',
+    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
+    dataType: 'json',
+    crossDomain: true,
+    headers: {
+        "Accept": "application/vnd.acatar.20150825+json",
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+    }
+}).done(function (data, status, jqXhr) {
+    console.log(data);
+});
+```
+
+####Example Response `200`
+```
+{
+    "status": 200,
+    "payload": {
+        "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"]
+    }
+}
+```
+
 ##Add User To Group(s) `POST`
 This endpoint adds the user to group(s). I.e. It will add the group(s) into the users group array.
 
