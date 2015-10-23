@@ -9,7 +9,7 @@ The following set of endpoints correspond to adding/removing users to/from group
 > If you're not sure what group to add a user to, check out the [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups) endpoint to retrieve a list of groups.
 
 ##Get User Groups `GET`
-This endpoint retrieves a list of groups for a user
+This endpoint retrieves a list of groups for a user.
 
 ```
 # route
