@@ -7,39 +7,43 @@ The following set of endpoints correspond to adding/removing users to/from group
 
 > If you're not sure what group to add a user to, check out the [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups) endpoint to retrieve a list of groups.
 
-##Add User To Group `PATCH`
-This endpoint adds the user to a group. I.e. It will add the group into the users group array.
+##Add User To Group `POST`
+This endpoint adds the user to group(s). I.e. It will add the group(s) into the users group array.
+Note: The endpoint accepts an array of groups to add. If you want to add only one group, ensure that the array contains just one group.
 
 ```
 # route
-PATCH https://api.acatar.com/users/:uid/add/group/:groupUid
+POST https://api.acatar.com/users/:uid/groups/
 
 # example
-PATCH https://api.acatar.com/users/561d4ca149ecd093355a1b9a/add/group/561d6d23b8e42d498532801b
+POST https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups
 ```
 
 #####Parameters
 Name  | Type  | Description
 ---- | ---- | -------
 uid  | string  | The uid of the user
-groupUid  | string  | The uid of the group you wish to add the user to
 
 
 ####Example Request
 ```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/add/group/561d6d23b8e42d498532801b" /
-    -X PATCH /
+curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+    -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
+    -H "Content-Type: application/json" /
+    -d '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}'
 ```
 
 ```
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/add/group/561d6d23b8e42d498532801b', {
-    method: 'PATCH',
+fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+    method: 'POST',
+    body: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
-        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...'
+        'Authorization': 'Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...',
+        'Content-Type': 'application/json'
     }
 }).then(function(response) {
     return response.json();
@@ -53,14 +57,15 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/add/group/561d6d23b
 ```
 // using jQuery
 $.ajax({
-    type: 'PATCH',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/add/group/561d6d23b8e42d498532801b',
-    data: '{"groupUid":"361d4ca149ecd493355a1b9a"}',
+    type: 'POST',
+    url: 'https://api.acatar.com/users/',
+    data: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     dataType: 'json',
     crossDomain: true,
     headers: {
         "Accept": "application/vnd.acatar.20150825+json",
-        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
+        "Authorization": "Bearer afdahdafkjhsdfgag1434nasdfq93n1krr...",
+        "Content-Type": "application/json"
     }
 }).done(function (data, status, jqXhr) {
     console.log(data);
@@ -72,8 +77,8 @@ $.ajax({
 {
     "status": 200,
     "payload": {
-        "matchedCount":1,
-        "modifiedCount":1
+        "matchedCount":2,
+        "modifiedCount":2
     }
 }
 ```
@@ -84,7 +89,7 @@ $.ajax({
 {
     "status": 200,
     "payload": {
-        "matchedCount":1,
+        "matchedCount":2,
         "modifiedCount":0
     }
 }
