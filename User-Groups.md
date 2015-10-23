@@ -97,7 +97,7 @@ $.ajax({
 ```
 
 ##Remove User From Group `DELETE`
-This endpoint adds the user to group(s). I.e. It will add the group(s) into the users group array.
+This endpoint removes the user from group(s). I.e. It will remove the group(s) into the users group array.
 
 >Note: The endpoint accepts an array of group(s) to remove. If you want to remove the user from only one group, ensure that the array contains just one group.
 
