@@ -1,7 +1,7 @@
 The following set of endpoints correspond to adding/removing users to/from groups:
 
 * [Add User To Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#add-user-to-groups-post)
-* [Remove User From Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#remove-user-from-group-patch)
+* [Remove User From Group(s)](https://github.com/Acatar/acatar-apis/wiki/User-Groups#remove-user-from-group-delete)
 
 [Creating a User](https://github.com/Acatar/acatar-apis/wiki/Users#create-user-post) and [Adding Local Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership#add-local-membership-post) is not sufficient to enroll a student in a course. A user also needs to be added to a specific course based student group for the user to have access to that course. You can use the following APIs to add or remove users to or from any group.
 
