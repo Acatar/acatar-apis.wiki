@@ -20,8 +20,7 @@ links | array | User entered links
 headline | string | User entered short information about the user
 location | string | User entered location
 avatarColor | string | Random color used on the user profile if a picture is absent
-dateTermsOfServiceAccepted | string | Date on which the user accepted the terms of service
-groups | array | List of unique identifiers of the groups the user belongs to
+avatarUrl | string | A link to the users profile picture
 meta | object | Metadata
 meta.tags | array | tags/labels/keywords that can be used for searching and filtering
 
@@ -40,8 +39,7 @@ meta.tags | array | tags/labels/keywords that can be used for searching and filt
     "headline":"Engineering student at institution",
     "location":"Pittsburgh, PA",
     "avatarColor":"blue",
-    "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
-    "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"],
+    "avatarUrl":null,
     "meta": {
         "tags": ["tenant1"]
     }
@@ -115,8 +113,7 @@ $.ajax({
             "headline":"Engineering student at institution",
             "location":"Pittsburgh, PA",
             "avatarColor":"blue",
-            "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
-            "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"],
+            "avatarUrl":null,
             "meta": {
                 "tags": ["tenant1"]
             }
@@ -134,8 +131,7 @@ $.ajax({
             "headline":"Arts student at institution",
             "location":"Pittsburgh, PA",
             "avatarColor":"red",
-            "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
-            "groups": ["55ef3156703cc842c8b376b1", "55ef2156703cc842c8b476b2"],
+            "avatarUrl":null,
             "meta": {
                 "tags": ["tenant1"]
             }
@@ -218,8 +214,7 @@ $.ajax({
         "headline":"Engineering student at institution",
         "location":"Pittsburgh, PA",
         "avatarColor":"blue",
-        "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
-        "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"],
+        "avatarUrl":null,
         "meta": {
             "tags": ["tenant1"]
         }
@@ -301,8 +296,7 @@ $.ajax({
         "headline":"Engineering student at institution",
         "location":"Pittsburgh, PA",
         "avatarColor":"blue",
-        "dateTermsOfServiceAccepted":"2015-10-13T17:45:55.220Z",
-        "groups": ["55ef3156703cc842c8b476b1", "55ef3156703cc842c8b476b2"],
+        "avatarUrl":null,
         "meta": {
             "tags": ["tenant1"]
         }
