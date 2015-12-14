@@ -9,7 +9,7 @@
 * [Recommended Student Enrollment Workflow](https://github.com/Acatar/acatar-apis/wiki/Recommended-Student-Enrollment-Workflow)
 
 ## API Endpoints
-* [Groups](https://github.com/Acatar/acatar-apis/wiki/Groups)
+* [Course Groups](https://github.com/Acatar/acatar-apis/wiki/Course-Groups)
 * [Users](https://github.com/Acatar/acatar-apis/wiki/Users)
 * [User-Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership)
 * [User-Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups)
