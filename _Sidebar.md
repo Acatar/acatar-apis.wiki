@@ -13,4 +13,4 @@
 * [Course Groups](https://github.com/Acatar/acatar-apis/wiki/Course-Groups)
 * [Users](https://github.com/Acatar/acatar-apis/wiki/Users)
 * [User-Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership)
-* [User-Groups](https://github.com/Acatar/acatar-apis/wiki/User-Groups)
+* [Course Group Users](https://github.com/Acatar/acatar-apis/wiki/Course-Group-Users)
