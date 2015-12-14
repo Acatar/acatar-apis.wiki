@@ -1,9 +1,9 @@
 The ` Course Groups` endpoints are APIs related to groups in the application:
 
-* [List Course Groups](https://github.com/Acatar/acatar-apis/wiki/Groups#list-group-get)
-* [Get Course Group](https://github.com/Acatar/acatar-apis/wiki/Groups#get-group-get)
-* [Create Course Group](https://github.com/Acatar/acatar-apis/wiki/Groups#create-group-post)
-* [Edit Course Group](https://github.com/Acatar/acatar-apis/wiki/Groups#edit-group-patch)
+* [List Course Groups](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#list-course-groups-get)
+* [Get Course Group](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#get-course-group-get)
+* [Create Course Group](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#create-course-group-post)
+* [Edit Course Group](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#edit-course-group-patch)
 
 
 Group Schema:
