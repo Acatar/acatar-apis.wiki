@@ -1,7 +1,7 @@
 The following set of endpoints correspond to getting/listing Courses:
 
-* [List All Courses](https://github.com/Acatar/acatar-apis/wiki/User-Groups#get-user-groups-get)
-* [Get A Course](https://github.com/Acatar/acatar-apis/wiki/User-Groups#add-user-to-groups-post)
+* [List All Courses](https://github.com/Acatar/acatar-apis/wiki/Courses#list-all-courses-get)
+* [Get A Course](https://github.com/Acatar/acatar-apis/wiki/Courses#get-course-get)
 
 Course Schema:
 
