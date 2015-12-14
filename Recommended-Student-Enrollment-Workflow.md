@@ -2,7 +2,7 @@ If you are looking to create a new user in the application and enroll the studen
 
 1. Call the [login api](https://github.com/Acatar/acatar-apis/wiki/Authentication#example-authentication-endpoint) and retrieve a `jwtAuthToken`.
 
-2. Use this `jwtAuthToken` in an [Authorization Header]https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls) for all the calls listed in the next few steps.
+2. Use this `jwtAuthToken` in an [Authorization Header](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls) for all the calls listed in the next few steps.
 
 3. Check if the user you're trying to create already exists using the [find user by email api](https://github.com/Acatar/acatar-apis/wiki/Users#find-user-by-email-get).
 
