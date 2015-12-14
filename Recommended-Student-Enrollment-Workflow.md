@@ -15,7 +15,7 @@ If you are looking to create a new user in the application and enroll the studen
 
 7. Retrieve a [list of course groups](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#list-course-groups-get) using the `_id` found in the previous step as the `courseUid` for this step. Filter this list by `type == 'STUDENT'` to identify the `STUDENT` group for this course and store the `_id` for the group. *(note: this is the `groupUid`)*
 
-8. Add the user to an appropriate group. Use the `courseUid` from step 6 and the `groupUid` from step 7. Check out [Add user(s) to group](https://github.com/Acatar/acatar-apis/wiki/Course-Group-Users#add-users-to-a-group-post) api.
+8. Add the user to the appropriate group. Use the `courseUid` from step 6 and the `groupUid` from step 7. Check out [Add user(s) to group](https://github.com/Acatar/acatar-apis/wiki/Course-Group-Users#add-users-to-a-group-post) api.
 
 9. Add a membership to this user using the [add local membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership#add-local-membership-post) api. 
 
