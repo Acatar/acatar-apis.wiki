@@ -227,20 +227,22 @@ This endpoint will try to find a user by email. If the user exists, the payload 
 
 ```
 # route
-GET https://api.acatar.com/users/by/email/:email
+GET https://api.acatar.com/users/by/email?email=:userEmail
 
 # example
-GET https://api.acatar.com/users/by/email/jane.doe@institution.com
+GET https://api.acatar.com/users/by/email?email=jane.doe%40institution.com
 ```
 
-#####Parameters
+#####Query String Parameters
 Name  | Type  | Description
 ---- | ---- | -------
 email  | string  | The email id of the user you are trying to find
 
+> Note: The query string parameter `email` needs to be url encoded.
+
 ####Example Request
 ```
-curl "https://api.acatar.com/users/users/by/email/jane.doe@institution.com" /
+curl "https://api.acatar.com/users/users/by/email?email=jane.doe%40institution.com" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
@@ -248,7 +250,7 @@ curl "https://api.acatar.com/users/users/by/email/jane.doe@institution.com" /
 
 ```
 // using fetch
-fetch('https://api.acatar.com/users/by/email/jane.doe@institution.com', {
+fetch('https://api.acatar.com/users/by/email?email=jane.doe%40institution.com', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -267,7 +269,7 @@ fetch('https://api.acatar.com/users/by/email/jane.doe@institution.com', {
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/users/by/email/jane.doe@institution.com',
+    url: 'https://api.acatar.com/users/by/email?email=jane.doe%40institution.com',
     dataType: 'json',
     crossDomain: true,
     headers: {
