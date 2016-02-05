@@ -40,7 +40,7 @@ curl "https://api.uncompromising.education/courses
 
 ```JavaScript
 // using fetch
-fetch('https://api.uncompromising.education/courses
+fetch('https://api.uncompromising.education/courses'
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -59,7 +59,7 @@ fetch('https://api.uncompromising.education/courses
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.uncompromising.education/courses
+    url: 'https://api.uncompromising.education/courses'
     dataType: 'json',
     crossDomain: true,
     headers: {
