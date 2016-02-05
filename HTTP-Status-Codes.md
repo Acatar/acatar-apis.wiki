@@ -13,7 +13,6 @@ Error Code | Meaning
 405 | Method Not Allowed -- The method/verb you requested is not supported
 406 | Not Acceptable -- You requested a format that isn't JSON
 410 | Gone -- The resource was removed from our servers
-418 | I'm a teapot
 429 | Too Many Requests -- You're requesting too many resources! Slow down!
 500 | Internal Server Error -- We had a problem with our server. Try again later.
 503 | Service Unavailable -- We're temporarily offline for maintenance. Please try again later.
