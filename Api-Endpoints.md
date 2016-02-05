@@ -1,5 +1,5 @@
 The following is the base api endpoint you will access:
-```
+```HTTP
 https://api.uncompromising.education
 ```
 
