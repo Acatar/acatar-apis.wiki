@@ -11,7 +11,7 @@ Adding a Local Membership to a user leads to the user being added to the learnin
 
 ## Add Local Membership `POST`
 
-```
+```HTTP
 # route
 POST https://api.acatar.com/users/:uid/memberships/local
 
@@ -24,14 +24,14 @@ Name  | Type  | Description
 uid  | string  | The uid of the user you wish to add membership to
 
 ####Example Request
-```
+```Shell
 curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
 ```
 
-```
+```JavaScript
 // using fetch
 fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local', {
     method: 'POST',
@@ -48,7 +48,7 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local',
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'POST',
@@ -64,7 +64,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -76,7 +76,7 @@ $.ajax({
 
 > Note: If you try to add membership to a user that already has a membership, you will receive the following response where the `modifiedCount` is 0:
 
-```
+```JSON
 {
     "status": 200,
     "payload": {
