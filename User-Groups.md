@@ -11,12 +11,12 @@ The following set of endpoints correspond to adding/removing users to/from group
 ##Get User Groups `GET`
 This endpoint retrieves a list of groups for a user.
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/users/:uid/groups/
+GET https://api.uncompromising.education/users/:uid/groups/
 
 # example
-GET https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups
+GET https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups
 ```
 
 #####Parameters
@@ -25,16 +25,16 @@ Name  | Type  | Description
 uid  | string  | The uid of the user you wish to retrieve
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+```Shell
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -49,11 +49,11 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -66,7 +66,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -80,12 +80,12 @@ This endpoint adds the user to group(s). I.e. It will add the group(s) into the 
 
 >Note: The endpoint accepts an array of groups to add. If you want to add only one group, ensure that the array contains just one group.
 
-```
+```HTTP
 # route
-POST https://api.acatar.com/users/:uid/groups/
+POST https://api.uncompromising.education/users/:uid/groups/
 
 # example
-POST https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups
+POST https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups
 ```
 
 #####Parameters
@@ -95,8 +95,8 @@ uid  | string  | The uid of the user
 
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+```Shell
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -104,9 +104,9 @@ curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
     -d '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
     method: 'POST',
     body: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     headers: {
@@ -123,11 +123,11 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
     data: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     dataType: 'json',
     crossDomain: true,
@@ -142,7 +142,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -154,7 +154,7 @@ $.ajax({
 
 > Note: If you try to add the user to group(s) that the user already belongs to, you will get the following response where the `modifiedCount` is 0:
 
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -169,12 +169,12 @@ This endpoint removes the user from group(s). I.e. It will remove the group(s) i
 
 >Note: The endpoint accepts an array of group(s) to remove. If you want to remove the user from only one group, ensure that the array contains just one group.
 
-```
+```HTTP
 # route
-DELETE https://api.acatar.com/users/:uid/groups/
+DELETE https://api.uncompromising.education/users/:uid/groups/
 
 # example
-DELETE https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups
+DELETE https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups
 ```
 
 #####Parameters
@@ -184,8 +184,8 @@ uid  | string  | The uid of the user
 
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+```Shell
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
     -X DELETE /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -193,9 +193,9 @@ curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
     -d '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
     method: 'DELETE',
     body: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     headers: {
@@ -212,11 +212,11 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'DELETE',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
     data: '{"groups": ["561d4ca149ecd093355a1b9c", "561d4ca149ecd093355a1b9d"]}',
     dataType: 'json',
     crossDomain: true,
@@ -231,7 +231,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -243,7 +243,7 @@ $.ajax({
 
 > Note: If you try to remove a user from group(s) that the user does not belong to, you will get the following response where the `modifiedCount` is 0:
 
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -252,8 +252,3 @@ $.ajax({
     }
 }
 ```
-
-
-
-
-

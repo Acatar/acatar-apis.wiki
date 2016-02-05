@@ -12,7 +12,7 @@ If the request was successful, the payload will contain the data requested. If t
 
 ###Example Response (Success)
 
-```
+```JSON
 {
     "status": 200,
     "message": null,
@@ -24,7 +24,7 @@ If the request was successful, the payload will contain the data requested. If t
 ```
 
 ###Example Response (Failure)
-```
+```JSON
 {
     "status": 400,
     "message": "endpont_post_failed",

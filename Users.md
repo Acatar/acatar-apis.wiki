@@ -25,7 +25,7 @@ meta | object | Metadata
 meta.tags | array | tags/labels/keywords that can be used for searching and filtering
 
 ####Example User
-```
+```JSON
 {
     "_id":"55ef3156703cc842c8b476b4",
     "email":"jane.doe@institution.com",
@@ -49,22 +49,22 @@ meta.tags | array | tags/labels/keywords that can be used for searching and filt
 ##List Users `GET`
 This endpoint returns all users for your institution
 
-```
+```HTTP
 # route / example
-GET https://api.acatar.com/users/
+GET https://api.uncompromising.education/users/
 ```
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/" /
+```Shell
+curl "https://api.uncompromising.education/users/" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/', {
+fetch('https://api.uncompromising.education/users/', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -79,11 +79,11 @@ fetch('https://api.acatar.com/users/', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/users/',
+    url: 'https://api.uncompromising.education/users/',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -96,7 +96,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload":[
@@ -143,12 +143,12 @@ $.ajax({
 ##Get User `GET`
 This endpoint retrieves a single User
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/users/:uid
+GET https://api.uncompromising.education/users/:uid
 
 # example
-GET https://api.acatar.com/users/55ef3156703cc842c8b476b4
+GET https://api.uncompromising.education/users/55ef3156703cc842c8b476b4
 ```
 
 #####Parameters
@@ -157,16 +157,16 @@ Name  | Type  | Description
 uid  | string  | The uid of the user you wish to retrieve
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/55ef3156703cc842c8b476b4" /
+```Shell
+curl "https://api.uncompromising.education/users/55ef3156703cc842c8b476b4" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/55ef3156703cc842c8b476b4', {
+fetch('https://api.uncompromising.education/users/55ef3156703cc842c8b476b4', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -181,11 +181,11 @@ fetch('https://api.acatar.com/users/55ef3156703cc842c8b476b4', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/users/55ef3156703cc842c8b476b4',
+    url: 'https://api.uncompromising.education/users/55ef3156703cc842c8b476b4',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -198,7 +198,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -225,12 +225,12 @@ $.ajax({
 ## Find User By Email `GET`
 This endpoint will try to find a user by email. If the user exists, the payload will contain the user object. If the user does not exist, the payload will be `null`
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/users/by/email?email=:userEmail
+GET https://api.uncompromising.education/users/by/email?email=:userEmail
 
 # example
-GET https://api.acatar.com/users/by/email?email=jane.doe%40institution.com
+GET https://api.uncompromising.education/users/by/email?email=jane.doe%40institution.com
 ```
 
 #####Query String Parameters
@@ -241,16 +241,16 @@ email  | string  | The email id of the user you are trying to find
 > Note: The query string parameter `email` needs to be url encoded.
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/users/by/email?email=jane.doe%40institution.com" /
+```Shell
+curl "https://api.uncompromising.education/users/users/by/email?email=jane.doe%40institution.com" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/by/email?email=jane.doe%40institution.com', {
+fetch('https://api.uncompromising.education/users/by/email?email=jane.doe%40institution.com', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -265,11 +265,11 @@ fetch('https://api.acatar.com/users/by/email?email=jane.doe%40institution.com', 
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/users/by/email?email=jane.doe%40institution.com',
+    url: 'https://api.uncompromising.education/users/by/email?email=jane.doe%40institution.com',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -282,7 +282,7 @@ $.ajax({
 ```
 
 ####Example Response `200` (User Found)
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -307,7 +307,7 @@ $.ajax({
 ```
 
 ####Example Response `200` (User Not Found)
-```
+```JSON
 {
     "status": 200,
     "payload": null
@@ -317,13 +317,13 @@ $.ajax({
 ##Create User `POST`
 This endpoint creates a User. Note: Only the `email`, `firstName` and `lastName` fields are required. `tenantUid` will be auto-poulated. Adding a local membership to a user is a [separate api call](https://github.com/Acatar/acatar-apis/wiki/User-Membership).
 
-```
+```HTTP
 # route / example
-POST https://api.acatar.com/users/
+POST https://api.uncompromising.education/users/
 ```
 
-```
-curl "https://api.acatar.com/users/" /
+```Shell
+curl "https://api.uncompromising.education/users/" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -331,9 +331,9 @@ curl "https://api.acatar.com/users/" /
     -d '{"email":"jane.doe@institution.com","firstName":"Jane","lastName":"Doe"}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/', {
+fetch('https://api.uncompromising.education/users/', {
     method: 'POST',
     body: '{"email":"jane.doe@institution.com","firstName":"Jane","lastName":"Doe"}',
     headers: {
@@ -350,11 +350,11 @@ fetch('https://api.acatar.com/users/', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.acatar.com/users/',
+    url: 'https://api.uncompromising.education/users/',
     data: '{"email":"jane.doe@institution.com","firstName":"Jane","lastName":"Doe"}',
     dataType: 'json',
     crossDomain: true,
@@ -369,7 +369,7 @@ $.ajax({
 ```
 
 ####Example Response `201`
-```
+```JSON
 {
     "status": 201,
     "payload": {
@@ -382,12 +382,12 @@ $.ajax({
 
 This endpoint lets you update certain fields on the user object. Note: For now, only the `firstName` and `lastName` fields can be modified through this api.
 
-```
+```HTTP
 # route
-PATCH https://api.acatar.com/users/:uid
+PATCH https://api.uncompromising.education/users/:uid
 
 # example
-PATCH https://api.acatar.com/users/561d4ca149ecd093355a1b9a
+PATCH https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a
 ```
 
 #####Parameters
@@ -396,8 +396,8 @@ Name  | Type  | Description
 uid  | string  | The uid of the user you wish to edit
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a" /
+```Shell
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a" /
     -X PATCH /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -405,9 +405,9 @@ curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a" /
     -d '{"firstName":"Jane", "lastName":"Doe"}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a', {
     method: 'PATCH',
     body: '{"firstName":"Jane", "lastName":"Doe"}',
     headers: {
@@ -424,11 +424,11 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'PATCH',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a',
     data: '{"firstName":"Jane", "lastName":"Doe"}',
     dataType: 'json',
     crossDomain: true,
@@ -443,7 +443,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {

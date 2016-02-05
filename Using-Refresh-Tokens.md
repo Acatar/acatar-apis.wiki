@@ -5,22 +5,22 @@ For this reason, we provide an accompanying refresh token which is valid for a l
 Note: The `refreshToken` also has an expiry date associated with it, `dateRefreshTokenExpires`, after which the `refreshToken` is no longer valid. Any attempt to access the refresh api endpoint with an expired `refreshToken` will result in HTTP 401 response with a message of `expired_refresh_token`. At this point you have to access the login api endpoint again to recieve a fresh pair of `jwtAuthToken` and `refreshToken`.
 
 ###RefreshToken Endpoint
-```
-POST https://api.acatar.com/jwtauthtoken/refresh
+```HTTP
+POST https://api.uncompromising.education/jwtauthtoken/refresh
 ```
 
 ###Example Request
-```
-curl "https://api.acatar.com/jwtauthtoken/refresh" /
+```Shell
+curl "https://api.uncompromising.education/jwtauthtoken/refresh" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Content-Type: application/json" /
     -d '{"refreshToken":"REFRESH_TOKEN"}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch("https://api.acatar.com/jwtauthtoken/refresh", {
+fetch("https://api.uncompromising.education/jwtauthtoken/refresh", {
     method: "POST",
     body: '{"refreshToken":"REFRESH_TOKEN"}',
     headers: {
@@ -36,11 +36,11 @@ fetch("https://api.acatar.com/jwtauthtoken/refresh", {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: "POST",
-    url: "https://api.acatar.com/jwtauthtoken/refresh",
+    url: "https://api.uncompromising.education/jwtauthtoken/refresh",
     data: '{"refreshToken":"REFRESH_TOKEN"}',
     dataType: "json",
     crossDomain: true,
@@ -56,7 +56,7 @@ $.ajax({
 > Remember to replace REFRESH_TOKEN with the refreshToken received in the inital call to the login api endpoint
 
 ###Example Response (Success)
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -67,7 +67,7 @@ $.ajax({
 ```
 
 ###Example Response (Not Authorized)
-```
+```JSON
 {
     "status": 401,
     "message": "expired_refresh_token"

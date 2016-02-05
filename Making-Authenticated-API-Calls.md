@@ -1,23 +1,23 @@
 After you have made the call to the [login api endpoint](https://github.com/Acatar/acatar-apis/wiki/Authentication#example-authentication-endpoint) and retrieved the **`jwtAuthToken`**, you need to include this token in an Authorization header for requests to any Acatar API.
 
-The Authorization header should be in the following format: 
+The Authorization header should be in the following format:
 
-```
+```HTTP
 Authorization: Bearer <token>
 ```
 
 ###Example Request With Authorization Header
 
-```
-curl "https://api.acatar.com/users/" /
+```Shell
+curl "https://api.uncompromising.education/users/" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch("https://api.acatar.com/users/", {
+fetch("https://api.uncompromising.education/users/", {
     method: "GET",
     headers: {
         "Accept": "application/vnd.acatar.20150825+json",
@@ -32,11 +32,11 @@ fetch("https://api.acatar.com/users/", {
 });
 ```
 
-```
+```JavaScript
 // using jquery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/users/',
+    url: 'https://api.uncompromising.education/users/',
     dataType: 'json',
     crossDomain: true,
     headers: {

@@ -9,14 +9,14 @@ Accept: application/vnd.acatar.20150825+json
 ```Shell
 # When the `-I` flag is used with `curl`, only the document info is displayed (HEAD).
 # When the `-H` flag is used with `curl`, you can add a custom header to pass to the server.
-curl "https://api.acatar.com/example/legos" -I \
+curl "https://api.uncompromising.education/example/legos" -I \
     -H "Accept: application/vnd.acatar.20150825+json"
 ```
 
 ```JavaScript
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/example/legos',
+    url: 'https://api.uncompromising.education/example/legos',
     dataType: 'json',
     crossDomain: true,
     headers: {

@@ -11,12 +11,12 @@ The following set of endpoints correspond to adding/removing users to/from a gro
 ##Get Users In A Groups `GET`
 This endpoint retrieves a list of users for a course group.
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/courses/:courseUid/groups/:groupUid/users
+GET https://api.uncompromising.education/courses/:courseUid/groups/:groupUid/users
 
 # example
-GET https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
+GET https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
 ```
 
 #####Parameters
@@ -26,16 +26,16 @@ courseUid  | string  | The uid of the course to which the group belongs
 groupUid  | string  | The uid of the group
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users" /
+```Shell
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -50,11 +50,11 @@ fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef315670
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -67,7 +67,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload":[
@@ -105,12 +105,12 @@ $.ajax({
 This endpoint adds users to a group.
 >Note: The endpoint accepts an array of users to add. If you want to add only one user, ensure that the array contains just one user.
 
-```
+```HTTP
 # route
-POST https://api.acatar.com/courses/:courseUid/groups/:groupUid/users
+POST https://api.uncompromising.education/courses/:courseUid/groups/:groupUid/users
 
 # example
-POST https://api.acatar.com/courses/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
+POST https://api.uncompromising.education/courses/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
 ```
 
 #####Parameters
@@ -120,8 +120,8 @@ courseUid  | string  | The uid of the course to which the group belongs
 groupUid  | string  | The uid of the group
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+```Shell
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -129,9 +129,9 @@ curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
     -d '{"users": ["55ef3156703cc842c8b476b4", "55ef3156703cc842c8b476b5"]}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
     method: 'POST',
     body: '{"users": ["55ef3156703cc842c8b476b4", "55ef3156703cc842c8b476b5"]}',
     headers: {
@@ -148,11 +148,11 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
     data: '{"users": ["55ef3156703cc842c8b476b4", "55ef3156703cc842c8b476b5"]}',
     dataType: 'json',
     crossDomain: true,
@@ -167,12 +167,12 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
-        "matchedCount":2,
-        "modifiedCount":2
+        "matchedCount": 2,
+        "modifiedCount": 2
     }
 }
 ```
@@ -181,12 +181,12 @@ $.ajax({
 This endpoint removes users from a group.
 >Note: The endpoint accepts an array of users to remove. If you want to remove only one user, ensure that the array contains just one user.
 
-```
+```HTTP
 # route
-DELETE https://api.acatar.com/courses/:courseUid/groups/:groupUid/users
+DELETE https://api.uncompromising.education/courses/:courseUid/groups/:groupUid/users
 
 # example
-DELETE https://api.acatar.com/courses/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
+DELETE https://api.uncompromising.education/courses/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
 ```
 
 #####Parameters
@@ -197,8 +197,8 @@ groupUid  | string  | The uid of the group
 
 
 ####Example Request
-```
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
+```Shell
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
     -X DELETE /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -206,9 +206,9 @@ curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups" /
     -d '{"users": ["55ef3156703cc842c8b476b4"]}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
     method: 'DELETE',
     body: '{"users": ["55ef3156703cc842c8b476b4"]}',
     headers: {
@@ -225,11 +225,11 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'DELETE',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
     data: '{"users": ["55ef3156703cc842c8b476b4"]}',
     dataType: 'json',
     crossDomain: true,
@@ -244,12 +244,12 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
-        "matchedCount":1,
-        "modifiedCount":1
+        "matchedCount": 1,
+        "modifiedCount": 1
     }
 }
 ```

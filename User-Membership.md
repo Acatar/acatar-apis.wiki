@@ -13,10 +13,10 @@ Adding a Local Membership to a user leads to the user being added to the learnin
 
 ```HTTP
 # route
-POST https://api.acatar.com/users/:uid/memberships/local
+POST https://api.uncompromising.education/users/:uid/memberships/local
 
 # example
-POST https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local
+POST https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/memberships/local
 ```
 
 Name  | Type  | Description
@@ -25,7 +25,7 @@ uid  | string  | The uid of the user you wish to add membership to
 
 ####Example Request
 ```Shell
-curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local" /
+curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/memberships/local" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -33,7 +33,7 @@ curl "https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local" /
 
 ```JavaScript
 // using fetch
-fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local', {
+fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/memberships/local', {
     method: 'POST',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -52,7 +52,7 @@ fetch('https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local',
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.acatar.com/users/561d4ca149ecd093355a1b9a/memberships/local',
+    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/memberships/local',
     crossDomain: true,
     headers: {
         "Accept": "application/vnd.acatar.20150825+json",

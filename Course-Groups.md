@@ -1,4 +1,4 @@
-The ` Course Groups` endpoints are APIs related to groups in the application:
+The `Course Groups` endpoints are APIs related to groups in the application:
 
 * [List Course Groups](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#list-course-groups-get)
 * [Get Course Group](https://github.com/Acatar/acatar-apis/wiki/Course-Groups#get-course-group-get)
@@ -20,7 +20,7 @@ meta  | object  | Metadata
 meta.tags  | array  | tags/labels/keywords that can be used for searching and filtering
 
 ####Example Group
-```
+```JSON
 {
     "_id":"25ef3156703cc842c8b476b1",
     "name":"Student",
@@ -39,12 +39,12 @@ meta.tags  | array  | tags/labels/keywords that can be used for searching and fi
 ##List Course Groups `GET`
 This endpoint retrieves all Course Groups.
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/courses/:courseUid/groups/
+GET https://api.uncompromising.education/courses/:courseUid/groups/
 
 # example
-GET https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/
+GET https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/
 ```
 
 #####Parameters
@@ -53,16 +53,16 @@ Name  | Type  | Description
 courseUid  | string  | The uid of the course for which the groups should be retrieved
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/" /
+```Shell
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -77,11 +77,11 @@ fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -94,7 +94,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload":[
@@ -127,12 +127,12 @@ $.ajax({
 ##Get Course Group `GET`
 This endpoint retrieves a single Course Group
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/courses/:courseUid/groups/:groupUid
+GET https://api.uncompromising.education/courses/:courseUid/groups/:groupUid
 
 # example
-GET https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1
+GET https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1
 ```
 
 #####Parameters
@@ -142,16 +142,16 @@ courseUid  | string  | The uid of the course to which the group belongs
 groupUid  | string  | The uid of the group you wish to retrieve
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1" /
+```Shell
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -166,11 +166,11 @@ fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef315670
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -183,7 +183,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -201,23 +201,23 @@ $.ajax({
 ```
 
 ##Create Course Group `POST`
-This endpoint creates a Course Group. 
+This endpoint creates a Course Group.
 The body of your request should include a [Group](https://github.com/Acatar/acatar-apis/wiki/Groups#example-group).  
 Note: The `courseUid` and the `tenantUid` will be auto-poulated. The `meta` field is optional.
-Also, on creation of a Course, the STUDENT and FACULTY course groups are automatically created. 
+Also, on creation of a Course, the STUDENT and FACULTY course groups are automatically created.
 This endpoint can only used be to create extra groups of type `OTHER`.
 
-```
+```HTTP
 # route
-POST https://api.acatar.com/courses/:courseUid/groups
+POST https://api.uncompromising.education/courses/:courseUid/groups
 
 # example
-POST https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups
+POST https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups
 ```
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups" /
+```Shell
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -225,9 +225,9 @@ curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups" /
     -d '{"name":"Some Other Group","description":"Some Other Group for course1"}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups', {
     method: 'POST',
     body: '{"name":"Some Other Group","description":"Some Other Group for course1"}',
     headers: {
@@ -244,11 +244,11 @@ fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups',
     data: '{"name":"Some Other Group","description":"Some Other Group for course1"}',
     dataType: 'json',
     crossDomain: true,
@@ -263,7 +263,7 @@ $.ajax({
 ```
 
 ####Example Response `201`
-```
+```JSON
 {
     "status": 201,
     "payload": {
@@ -275,12 +275,12 @@ $.ajax({
 ####Edit Course Group `PATCH`
 This endpoint updates fields on an existing Course Group. Note: Only the `name` and `description` can be modified through this api.
 
-```
+```HTTP
 # route
-PATCH https://api.acatar.com/courses/:courseUid/groups/:groupUid
+PATCH https://api.uncompromising.education/courses/:courseUid/groups/:groupUid
 
 # example
-PATCH https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1
+PATCH https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1
 ```
 
 #####Parameters
@@ -290,8 +290,8 @@ courseUid  | string  | The uid of the course to which the group belongs
 groupUid  | string  | The uid of the group you wish to edit
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1" /
+```Shell
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1" /
     -X PATCH /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -299,9 +299,9 @@ curl "https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703
     -d '{"name":"Students", "description":"Students for course2"}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1', {
     method: 'PATCH',
     body: '{"name":"Students", "description":"Students for course2"}',
     headers: {
@@ -318,11 +318,11 @@ fetch('https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef315670
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'PATCH',
-    url: 'https://api.acatar.com/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1',
     data: '{"name":"Students", "description":"Students for course2"}',
     dataType: 'json',
     crossDomain: true,
@@ -337,7 +337,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {

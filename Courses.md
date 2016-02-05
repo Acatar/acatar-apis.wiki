@@ -22,25 +22,25 @@ meta.tags  | array  | tags/labels/keywords that can be used for searching and fi
 ##List All Courses `GET`
 This endpoint retrieves a list of all courses for a tenant.
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/courses
+GET https://api.uncompromising.education/courses
 
 # example
-GET https://api.acatar.com/courses
+GET https://api.uncompromising.education/courses
 ```
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses
+```Shell
+curl "https://api.uncompromising.education/courses
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses
+fetch('https://api.uncompromising.education/courses
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -55,11 +55,11 @@ fetch('https://api.acatar.com/courses
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/courses
+    url: 'https://api.uncompromising.education/courses
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -72,7 +72,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload":[
@@ -152,12 +152,12 @@ $.ajax({
 ##Get Course `GET`
 This endpoint retrieves a single Course
 
-```
+```HTTP
 # route
-GET https://api.acatar.com/courses/:uid
+GET https://api.uncompromising.education/courses/:uid
 
 # example
-GET https://api.acatar.com/courses/565e497bf8asdf334c71421a
+GET https://api.uncompromising.education/courses/565e497bf8asdf334c71421a
 ```
 
 #####Parameters
@@ -166,16 +166,16 @@ Name  | Type  | Description
 uid  | string  | The uid of the course you wish to retrieve
 
 ####Example Request
-```
-curl "https://api.acatar.com/courses/565e497bf8asdf334c71421a" /
+```Shell
+curl "https://api.uncompromising.education/courses/565e497bf8asdf334c71421a" /
     -X GET /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..."
 ```
 
-```
+```JavaScript
 // using fetch
-fetch('https://api.acatar.com/courses/565e497bf8asdf334c71421a', {
+fetch('https://api.uncompromising.education/courses/565e497bf8asdf334c71421a', {
     method: 'GET',
     headers: {
         'Accept': 'application/vnd.acatar.20150825+json',
@@ -190,11 +190,11 @@ fetch('https://api.acatar.com/courses/565e497bf8asdf334c71421a', {
 });
 ```
 
-```
+```JavaScript
 // using jQuery
 $.ajax({
     type: 'GET',
-    url: 'https://api.acatar.com/courses/565e497bf8asdf334c71421a',
+    url: 'https://api.uncompromising.education/courses/565e497bf8asdf334c71421a',
     dataType: 'json',
     crossDomain: true,
     headers: {
@@ -207,7 +207,7 @@ $.ajax({
 ```
 
 ####Example Response `200`
-```
+```JSON
 {
     "status": 200,
     "payload": {

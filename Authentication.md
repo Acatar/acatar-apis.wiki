@@ -6,25 +6,25 @@ To access any Acatar APIs, you need an access token (`jwtAuthToken`). See exampl
 
 ### Example Authentication Endpoint
 
-```
-POST https://auth.acatar.com/api/login
+```HTTP
+POST https://[TENANT]-auth.uncompromising.education/api/login
 ```
 
->Note: **The endpoint hostname will be unique for every institution.** Please contact us to get information about the authentication endpoint for your institution.
+> Note: **The endpoint hostname will be unique for every tenant / institution.** Please contact us to get information about the authentication endpoint for your institution.
 
 ### Example Request
 
-```
+```Shell
 // using curl
-curl "https://auth.acatar.com/api/login" /
+curl "https://[TENANT]-auth.uncompromising.education/api/login" /
     -X POST /
     -H "Content-Type: application/json" /
     -d '{"userName":"YOUR_USERNAME","password":"YOUR_PASSWORD"}'
 ```
 
-```
+```JavaScript
 // using fetch
-fetch("https://auth.acatar.com/api/login", {
+fetch("https://[TENANT]-auth.uncompromising.education/api/login", {
     method: "POST",
     body: '{"userName":"YOUR_USERNAME","password":"YOUR_PASSWORD"}',
     headers: {
@@ -39,11 +39,11 @@ fetch("https://auth.acatar.com/api/login", {
 });
 ```
 
-```
+```JavaScript
 //using jQuery
 $.ajax({
     type: "POST",
-    url: "https://auth.acatar.com/api/login",
+    url: "https://[TENANT]-auth.uncompromising.education/api/login",
     data: '{"userName":"YOUR_USERNAME","password":"YOUR_PASSWORD"}',
     dataType: "json",
     crossDomain: true,
@@ -61,7 +61,7 @@ $.ajax({
 > Remember to replace `YOUR_USERNAME` & `YOUR_PASSWORD` with your service username and password.
 
 ###Example Response (Success)
-```
+```JSON
 {
     "status": 200,
     "payload": {
@@ -74,14 +74,14 @@ $.ajax({
 ```
 
 ###Example Response (Not Authorized)
-```
+```JSON
 {
     "status": 401,
     "message": "auth_login_incorrectUsernameOrPassword"
 }
 ```
 
-A call to the login api will return a `jwtAuthToken` and a `refreshToken` in the payload. The time at which the jwtAuthToken and refreshToken expires is also returned in the payload (`dateJwtAuthTokenExpires`, `dateRefreshTokenExpires`). 
+A call to the login api will return a `jwtAuthToken` and a `refreshToken` in the payload. The time at which the `jwtAuthToken` and `refreshToken` expires is also returned in the payload (`dateJwtAuthTokenExpires`, `dateRefreshTokenExpires`).
 
 You need to use the `jwtAuthToken` for every api call that you make to any Acatar Api. Check out [Making Authenticated Api Calls](https://github.com/Acatar/acatar-apis/wiki/Making-Authenticated-API-Calls) for examples.
 
