@@ -110,7 +110,7 @@ This endpoint adds users to a group.
 POST https://api.uncompromising.education/courses/:courseUid/groups/:groupUid/users
 
 # example
-POST https://api.uncompromising.education/courses/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
+POST https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
 ```
 
 #####Parameters
@@ -121,7 +121,7 @@ groupUid  | string  | The uid of the group
 
 ####Example Request
 ```Shell
-curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users" /
     -X POST /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -131,7 +131,7 @@ curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups
 
 ```JavaScript
 // using fetch
-fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users', {
     method: 'POST',
     body: '{"users": ["55ef3156703cc842c8b476b4", "55ef3156703cc842c8b476b5"]}',
     headers: {
@@ -152,7 +152,7 @@ fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/group
 // using jQuery
 $.ajax({
     type: 'POST',
-    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users',
     data: '{"users": ["55ef3156703cc842c8b476b4", "55ef3156703cc842c8b476b5"]}',
     dataType: 'json',
     crossDomain: true,
@@ -186,7 +186,7 @@ This endpoint removes users from a group.
 DELETE https://api.uncompromising.education/courses/:courseUid/groups/:groupUid/users
 
 # example
-DELETE https://api.uncompromising.education/courses/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
+DELETE https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users
 ```
 
 #####Parameters
@@ -198,7 +198,7 @@ groupUid  | string  | The uid of the group
 
 ####Example Request
 ```Shell
-curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups" /
+curl "https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users" /
     -X DELETE /
     -H "Accept: application/vnd.acatar.20150825+json" /
     -H "Authorization: Bearer afdahdafkjhsdfgag1434nasdfq93n1krr..." /
@@ -208,7 +208,7 @@ curl "https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups
 
 ```JavaScript
 // using fetch
-fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups', {
+fetch('https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users', {
     method: 'DELETE',
     body: '{"users": ["55ef3156703cc842c8b476b4"]}',
     headers: {
@@ -229,7 +229,7 @@ fetch('https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/group
 // using jQuery
 $.ajax({
     type: 'DELETE',
-    url: 'https://api.uncompromising.education/users/561d4ca149ecd093355a1b9a/groups',
+    url: 'https://api.uncompromising.education/courses/55ef3156703cc842c8b476c3/groups/25ef3156703cc842c8b476b1/users',
     data: '{"users": ["55ef3156703cc842c8b476b4"]}',
     dataType: 'json',
     crossDomain: true,
