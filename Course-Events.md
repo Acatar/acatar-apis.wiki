@@ -74,7 +74,7 @@ The response, if successful, will be a `201` and include the `uid` of the event 
 The following events are supported.
 
 #### Roster Invitations
-Invite a user to a specific course group (i.e. faculty, student)
+Invite a user to a specific course group (i.e. faculty, student). Invitations to users who do not already exist in acatar will automatically result in an account invitation being created, as well.
 
 * **type**: clientRosterInvitations
 * **permissions required to publish the event**: full control
