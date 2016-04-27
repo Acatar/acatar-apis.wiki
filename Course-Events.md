@@ -76,11 +76,11 @@ The following events are supported. The `type` is
 #### Roster Invitations
 Invite a user to a specific course group (i.e. faculty, student)
 
-**type**: clientRosterInvitations
-**permissions required to publish the event**: full control
-**default groups** (available in every course): faculty, student
+* **type**: clientRosterInvitations
+* **permissions required to publish the event**: full control
+* **default groups** (available in every course): faculty, student
 
-Example body
+**Example body**
 ```JSON
 {
     "type": "clientRosterInvitations",
