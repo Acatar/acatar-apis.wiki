@@ -71,7 +71,7 @@ The response, if successful, will be a `201` and include the `uid` of the event 
 ```
 
 ### Supported Events
-The following events are supported. The `type` is 
+The following events are supported.
 
 #### Roster Invitations
 Invite a user to a specific course group (i.e. faculty, student)
