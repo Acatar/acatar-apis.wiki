@@ -1,8 +1,8 @@
-All you need to do to both, enroll a student in acatar _and_ enroll them in a course, is create a [roster invitations event](https://github.com/Acatar/acatar-apis/wiki/Course-Events#roster-invitations). Note that your API user must have _full control_ access on the course that you are enrolling students in.
+To enroll a student in a course, all you need to do is create a [roster invitations event](https://github.com/Acatar/acatar-apis/wiki/Course-Events#roster-invitations). Note that your API user must have _full control_ access on the course that you are enrolling students in. Invitations to users who do not already exist in acatar will automatically result in an account invitation being created, as well.
 
 
-## DEPRECATED Workflow
-> The following workflow will be supported until 8/1/2016. If you are using this workflow, please refer to the instructions above - it's waaaay easier :+1:
+
+> Following is the previous workflow, which is DEPRECATED and will be supported until 8/1/2016. If you are using this workflow, please adopt the workflow from above - it's waaaay easier :+1:
 
 If you are looking to create a new user in the application and enroll the student in a course in succession, please use the following instructions as a guideline:
 
