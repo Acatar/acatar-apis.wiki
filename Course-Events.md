@@ -80,6 +80,13 @@ Invite a user to a specific course group (i.e. faculty, student)
 * **permissions required to publish the event**: full control
 * **default groups** (available in every course): faculty, student
 
+Property | Type | Description
+---------|------|------------
+type | string | The event type that you are queueing
+payload | object | The data associated with the event
+payload.groupName | string | the roster group you are inviting users to
+payload.usersToInvite | array | an array of user objects (`email` and `firstName` are required; `lastName` is optional)
+
 **Example body**
 ```JSON
 {
@@ -100,31 +107,63 @@ Invite a user to a specific course group (i.e. faculty, student)
 #### Create a New Roster Group
 Every course has `faculty` and `student` groups by default. This event will result in additional groups being added to a course.
 
-**type**: clientRosterCreateGroup
-**permissions required to publish the event**: full control
+* **type**: clientRosterCreateGroup
+* **permissions required to publish the event**: full control
 
-Example body
+Property | Type | Description
+---------|------|------------
+type | string | The event type that you are queueing
+payload | object | The data associated with the event
+payload.name | string | A name for the group you are creating
+payload.actions | array (string) | A list of actions/permissions this group is granted on the course
+
+The following actions are supported:
+
+Action | Description
+-------|------------
+read | Users in this group can view course content
+write | Users in the group can view and author course content
+fullControl | Users in this group can view and author course content. They can also manage permissions and delete content.
+grade | Users in this group can access and edit grading features, such as student feedback
+
+
+**Example body**
 ```JSON
 {
     "type": "clientRosterCreateGroup",
     "payload": {
-
+        "name": "TAs",
+        "actions": ["write", "grade"]
     }
 }
 ```
 
 #### Edit a Roster Group
-This event will result in an existing group being modified, such as changing the name.
+This event will result in an existing group being modified. Only name changes are supported at this time.
 
-**type**: clientRosterEditGroup
-**permissions required to publish the event**: full control
+* **type**: clientRosterEditGroup
+* **permissions required to publish the event**: full control
 
-Example body
+Property | Type | Description
+---------|------|------------
+type | string | The event type that you are queueing
+payload | object | The data associated with the event
+payload.oldGroup | object | The group information, as it exists now
+payload.oldGroup.name | string | the name of the group, as it exists now
+payload.newGroup | object | the group information, as you intend it to be after this event is processed
+payload.newGroup.name | string | the name of the group, as you intend it to be
+
+**Example body**
 ```JSON
 {
     "type": "clientRosterEditGroup",
     "payload": {
-
+        "oldGroup": {
+            "name": "TAs"
+        },
+        "newGroup": {
+            "name": "Teaching Assistants"
+        }
     }
 }
 ```
@@ -132,17 +171,25 @@ Example body
 #### Progress Review Request
 Request that a progress review be performed for course completeness and certificate issuance.
 
-**type**: clientProgressReviewRequest
-**Permissions required to publish the event**: read
-
 > NOTE: This event is not meaningful for all tenants. Specific subscribers must be registered for the course in order for clientProgressReviewRequest events to be consumed.
 
-Example body
+* **type**: clientProgressReviewRequest
+* **Permissions required to publish the event**: read
+
+Property | Type | Description
+---------|------|------------
+type | string | The event type that you are queueing
+payload | object | The data associated with the event
+payload.elementUids | array | An array of element uids that have SCORM packages in them and are relevant for review
+payload.courseUid | string | the uid of the course that these elements are associated with
+
+**Example body**
 ```JSON
 {
     "type": "clientProgressReviewRequest",
     "payload": {
-
+        "elementUids": ["56c365f53d3b97110b5545e5","56c365fd3d3b97110b5545ec"],
+        "courseUid": "563bd982bb0ba113f5567533"
     }
 }
 ```
