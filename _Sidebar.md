@@ -10,6 +10,7 @@
 
 ## API Endpoints
 * [Courses](https://github.com/Acatar/acatar-apis/wiki/Courses)
+* [Course Events](https://github.com/Acatar/acatar-apis/wiki/Course-Events)
 * [Course Groups](https://github.com/Acatar/acatar-apis/wiki/Course-Groups)
 * [Users](https://github.com/Acatar/acatar-apis/wiki/Users)
 * [Users Membership](https://github.com/Acatar/acatar-apis/wiki/User-Membership)
