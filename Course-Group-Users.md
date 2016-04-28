@@ -166,13 +166,15 @@ $.ajax({
 });
 ```
 
-####Example Response `200`
+#### Example Response `202`
+> Note in previous versions, this endpoint returned a `200` and `queuedCount` was `modifiedCount`.
+
 ```JSON
 {
-    "status": 200,
+    "status": 202,
     "payload": {
         "matchedCount": 2,
-        "modifiedCount": 2
+        "queuedCount": 2
     }
 }
 ```
@@ -243,13 +245,15 @@ $.ajax({
 });
 ```
 
-####Example Response `200`
+#### Example Response `202`
+> Note in previous versions, this endpoint returned a `200` and `queuedCount` was `modifiedCount`.
+
 ```JSON
 {
-    "status": 200,
+    "status": 202,
     "payload": {
         "matchedCount": 1,
-        "modifiedCount": 1
+        "queuedCount": 1
     }
 }
 ```
